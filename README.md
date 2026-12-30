@@ -75,7 +75,7 @@ Key operational outcomes:
 - :zap: **3-AZ High Availability:** Balances primary and replica shards across three separate Availability Zones, ensuring zero data loss during regional hardware disruptions.
 - :shield: **Fine-Grained Access Control (FGAC):** Enforces document-level and field-level security, enabling multi-tenant data isolation within a shared cluster.
 - :lock: **Comprehensive Encryption:** Secures every layer of data lifecycle: TLS 1.2+ in transit, mutual TLS between internal cluster nodes, and KMS customer keys at rest.
-- :chart_with_upwards_trend: **Cost-Effective Scalability:** Integrates dedicated Graviton2 ARM-based compute nodes offering up to 40% better price-performance over legacy x86 instances.
+- :chart_with_upwards_trend: **Cost-Effective Scalability:** Integrates Graviton2 ARM-based compute nodes (`r6g` / `c6g`) for improved price-performance relative to comparable x86 instance families.
 - :mag: **Diagnostic Query Profiling:** CloudWatch slow log capture immediately isolates inefficient regex queries and heavy aggregations degrading search responsiveness.
 
 ---
@@ -90,9 +90,12 @@ Key operational outcomes:
 |   `-- images/          # White-theme architectural blueprints and vector diagrams
 |       |-- architecture.svg
 |       `-- architecture-white.jpg
-|-- scripts/             # Operational validation and health check tooling
-|-- tests/               # Python-based syntax and policy validation tests
+|-- examples/
+|   `-- complete/        # End-to-end runnable example with VPC, subnets, and KMS key
+|-- tests/               # Python-based structural validation tests
 |-- .gitattributes       # Linguist configuration ensuring accurate language detection
+|-- .gitignore           # Ignore state, tfvars, and local caches
+|-- backend.tf.example   # Remote S3 state backend template
 |-- LICENSE              # MIT Open Source License
 |-- main.tf              # OpenSearch cluster domain, encryption, and cluster topology
 |-- Makefile             # Operational targets for formatting, linting, and testing
@@ -163,6 +166,7 @@ terraform apply tfplan
 2. **Encrypted Transport:** Enforces `Policy-Min-TLS-1-2-2019-07` and blocks plain HTTP requests.
 3. **Internal Node Encryption:** Inter-node communication is protected with mutual cryptographic TLS handshakes.
 4. **Data at Rest Protection:** Storage partitions are encrypted at rest with AES-256 KMS keys.
+5. **Credentials & Access Policy:** `master_user_password` has no default value and must be supplied via `TF_VAR_master_user_password` or a secrets manager. Note that `aws_opensearch_domain_policy.access_policy` allows `AWS = "*"` inside the VPC, relying on the security group and Fine-Grained Access Control (FGAC); restrict its `Principal` further if required.
 
 ---
 

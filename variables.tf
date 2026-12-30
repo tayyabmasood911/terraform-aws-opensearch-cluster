@@ -144,9 +144,8 @@ variable "master_user_name" {
 
 variable "master_user_password" {
   type        = string
-  description = "Master administrator password for OpenSearch internal database"
+  description = "Master administrator password for OpenSearch internal database (supply via TF_VAR_master_user_password or Secrets Manager; do not hardcode)"
   sensitive   = true
-  default     = "Str0ngP@ssw0rd!2026"
 }
 
 variable "tags" {
